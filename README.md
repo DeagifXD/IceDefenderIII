@@ -2,11 +2,11 @@
 
 《冰城守卫者 III》是一款完全由 AI（Astra 6.3）制作的 3D 单机塔防游戏。
 
-**[下载 Windows 64 位版（ZIP，约 50.5 MB）](https://github.com/DeagifXD/IceDefenderIII/releases/download/v1.0.1/IceDefenderIII-Windows.zip)**
-
 **[手机 / 网页版直接试玩](https://deagifxd.github.io/IceDefenderIII/)**
 
-网页版支持竖屏和横屏，轻触塔卡即可建造，单指拖动镜头，双指缩放。
+手机支持横竖屏。点选塔卡，再点空地建塔。单指拖动镜头，双指缩放，长按卡片查看详情。
+
+**[下载 Windows 64 位版（ZIP，约 50.5 MB）](https://github.com/DeagifXD/IceDefenderIII/releases/download/v1.0.1/IceDefenderIII-Windows.zip)**
 
 解压后双击 `IceDefenderIII.exe` 即可离线游玩。
 
