@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071627">
+<title>冰城守卫者 III · 网页版</title>
+<meta name="description" content="在雪地上布置防御塔，击落来袭的敌机，守住冰城。五章战役，共五十关，另有无尽模式。">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#040f24;color:#e1f4ff;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+#canvas{display:block;outline:0;touch-action:none;border:0}
+#status{position:fixed;inset:0;display:grid;place-items:center;background:#04142c;isolation:isolate;transition:opacity .36s}
+#status:before{content:"";position:absolute;inset:-8%;background:url('cover.jpg') center/cover;filter:blur(22px) brightness(.45);z-index:-1}
+.scene{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;background:linear-gradient(0deg,rgba(3,14,34,.72),transparent 33%),url('cover.jpg') center/cover}
+.controls{text-align:center;position:absolute;left:30.25%;top:74%;transform:translateX(-50%);width:clamp(210px,30vw,430px);text-shadow:0 2px 5px #001834}
+#play,#loading{width:80%;margin:auto;height:clamp(34px,7.6vh,78px);font-size:clamp(15px,2.4vh,24px);font-weight:bold;letter-spacing:.18em;line-height:1.2}
+#play{position:relative;border:none;font-family:inherit;color:#142846;cursor:pointer;background:linear-gradient(#ffedbc,#efb769);clip-path:polygon(4% 0,100% 0,100% 79%,96% 100%,0 100%,0 21%);transition:filter .2s,transform .2s}
+#play:before,#play:after{content:"";display:inline-block;border:1px solid #76542a;width:.3em;height:.3em;transform:rotate(45deg);margin:.18em 1.2em}
+#play:hover,#play:focus-visible{filter:brightness(1.12);transform:translateY(-2px)}
+#play:active{transform:translateY(1px)}
+#loading.starting:after{content:"";height:3px;background:linear-gradient(90deg,transparent,#a5eefe 40%,#ffcf82,transparent);width:40%;animation:ice 1.4s ease-in-out infinite alternate}
+@keyframes ice{from{transform:translateX(0)}to{transform:translateX(150%)}}
+#loading{display:flex;flex-direction:column;justify-content:center;gap:13px;font-size:clamp(13px,2vh,20px);font-weight:500;letter-spacing:.12em}
+progress{appearance:none;display:block;overflow:hidden;border:0;background:#34506a;height:4px;width:100%;border-radius:3px;box-shadow:0 1px 6px #07152a}
+progress::-webkit-progress-bar{background:#34506a}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#4acedf,#b2f5ff,#ffdb94)}
+progress::-moz-progress-bar{background:#91f3ff}
+#hint{font-size:clamp(12px,1.7vh,18px);margin:1.65vh auto 0;letter-spacing:.08em;color:#b7d8ed}
+#error{margin:0 auto;background:#071d36ee;color:#ffdfa4;padding:.8em;font-size:clamp(14px,1.8vh,20px);line-height:1.7}
+#error a{color:#a2edff;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:11/10){
+.scene{width:100%;height:100%;background:linear-gradient(0deg,#03132c 6%,transparent 48%),url('cover.jpg') 1% center/auto 100%}
+.controls{left:50%;top:72%;width:min(90vw,390px)}
+}
+@media(max-aspect-ratio:4/5){
+.scene{background:linear-gradient(0deg,#03132c 9%,transparent 45%),url('cover.jpg') 7% 35%/178% auto no-repeat,#051a30}
+}
+@media(max-height:480px) and (orientation:landscape){.controls{top:70%}#hint{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#status{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+#screen{position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:grid;place-items:center}
+body.touch{background:radial-gradient(ellipse at top,#184263,#04142a 76%)}
+.touch #canvas{display:block;touch-action:none;max-height:100%;max-width:100%}
+.touch #play,.touch #loading{min-height:46px;touch-action:manipulation}
+.touch .controls{width:clamp(215px,30vw,360px)}
+.touch #hint{font-size:clamp(12px,1.65vh,18px)}
+@media(orientation:portrait){
+ #status{background:#05152c}
+ #status:before{background-image:url('portrait.jpg')}
+ .scene{aspect-ratio:auto;width:100%;min-width:0;height:100%;background:linear-gradient(0deg,#03132c 0%,#03132cbb 14%,transparent 34%),url('portrait.jpg') center center/100% 100% no-repeat}
+ .controls,.touch .controls{width:min(85vw,380px);left:50%;top:auto;bottom:calc(8% + env(safe-area-inset-bottom,0px))}
+ #play,#loading{min-height:53px;font-size:clamp(18px,4.8vw,26px)}
+ #hint{margin-top:16px}
+}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){
+ .scene{width:auto;aspect-ratio:3/5;height:100%;background-size:100% 100%;max-width:100%}
+}
+@media(orientation:landscape) and (max-height:450px){
+ .touch .controls{top:68%}
+ .touch #hint{margin-top:6px}
+}
+@media(orientation:landscape) and (max-height:320px){
+ .touch #play,.touch #loading{min-height:38px}
+}
+</style>
+</head>
+<body>
+<div id="screen"><canvas id="canvas" tabindex="0" aria-label="冰城守卫者 III" oncontextmenu="event.preventDefault()">请使用支持 WebGL 2 的浏览器。</canvas></div>
+<div id="status">
+  <main class="scene" aria-label="冰城守卫者 III">
+    <div class="controls">
+      <div id="loading" role="status"><span id="label">正在加载游戏</span><progress max="100" value="0" aria-label="下载进度"></progress></div>
+      <button type="button" id="play" hidden>进入游戏</button>
+      <p id="hint">进度保存在当前浏览器</p>
+      <div id="error" role="alert" hidden><span></span> <a href="">重新加载</a></div>
+      <noscript>请开启 JavaScript 后刷新页面。</noscript>
+    </div>
+  </main>
+</div>
+<script src="bridge.js"></script>
+<script src="index.js"></script>
+<script>
+(() => {
+  'use strict';
+  const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2430964,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const threaded = false;
+  const el = id => document.getElementById(id);
+  const play = el('play'), loading = el('loading'), label = el('label'), bar = document.querySelector('progress');
+  const hint = el('hint'), overlay = el('status'), canvas = el('canvas');
+  let failed = false;
+  function fail(message, err) {
+    failed = true;
+    if (err) console.error(err);
+    loading.hidden = play.hidden = hint.hidden = true;
+    el('error').hidden = false;
+    el('error').querySelector('span').textContent = message;
+  }
+  if (window.IceDevice?.mobile) {
+    config.canvasResizePolicy = 0;
+    IceDevice.fit();
+  }
+  if (location.protocol === 'file:') {
+    fail('请通过本地服务器或网站打开游戏，不能直接双击 HTML 文件。');
+    el('error').querySelector('a').hidden = true;
+    return;
+  }
+  if (!window.Engine || !window.IceScore || !window.IceSaves) return fail('网页资源加载失败，请检查网络。');
+  if (Engine.getMissingFeatures({threads:threaded}).length) return fail('请使用支持 WebGL 2 和 WebAssembly 的浏览器，并开启硬件加速。');
+  const orient = matchMedia('(orientation:portrait)');
+  function help() {
+    hint.textContent = !IceSaves.available() ? '临时模式，刷新后进度将丢失' : (IceDevice.mobile ? '支持横竖屏  ·  进度保存在当前浏览器' : '进度保存在当前浏览器');
+  }
+  help();
+  orient.addEventListener('change', help);
+  config.onProgress = (current, total) => {
+    if (!total || play.disabled) return;
+    const percent = Math.min(100,Math.floor(100*current/total));
+    bar.value = percent;
+    label.textContent = percent === 100 ? '正在准备战场' : '正在加载游戏  ' + percent + '%';
+  };
+  const engine = new Engine(config), exe = config.executable, pack = exe+'.pck';
+  const problem = err => fail('游戏启动失败，请检查网络或尝试更新浏览器。',err);
+  window.addEventListener('unhandledrejection', e => { if (overlay.isConnected) problem(e.reason); });
+  Promise.all([engine.init(exe),engine.preloadFile(pack,pack)]).then(() => {
+    if (failed) return;
+    loading.hidden = true;
+    play.hidden = false;
+    if (!IceDevice.mobile) play.focus({preventScroll:true});
+  }).catch(problem);
+  play.addEventListener('click', async () => {
+    if (play.disabled || failed) return;
+    play.disabled = play.hidden = bar.hidden = true;
+    label.textContent = '正在进入冰城';
+    loading.hidden = false;
+    loading.classList.add('starting');
+    hint.textContent = '首次启动可能需要几十秒';
+    orient.removeEventListener('change', help);
+    IceScore.unlock();
+    try {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (IceDevice.mobile) IceDevice.fit();
+      await engine.start({args:['--main-pack',pack]});
+      canvas.focus({preventScroll:true});
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        overlay.style.opacity = 0;
+        setTimeout(() => overlay.remove(),400);
+      }));
+    } catch(e) { problem(e); }
+  });
+})();
+</script>
+</body>
+</html>
+
