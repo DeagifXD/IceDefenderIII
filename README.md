@@ -4,6 +4,10 @@
 
 **[下载 Windows 64 位版（ZIP，约 50.5 MB）](https://github.com/DeagifXD/IceDefenderIII/releases/download/v1.0.1/IceDefenderIII-Windows.zip)**
 
+**[手机 / 网页版直接试玩](https://deagifxd.github.io/IceDefenderIII/)**
+
+网页版支持竖屏和横屏，轻触塔卡即可建造，单指拖动镜头，双指缩放。
+
 解压后双击 `IceDefenderIII.exe` 即可离线游玩。
 
 在雪地上建塔，派出无人机和冰龙拦截敌机。击落敌机赚的金币可以用来建塔和维修。守住六波进攻就能过关，回到工坊还能升级防御塔。
