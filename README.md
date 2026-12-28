@@ -2,6 +2,10 @@
 
 Windows x64 正式版 1.0.1 · Godot 4.8 · 中文单机 3D 塔防
 
+**[下载 Windows 64 位版（ZIP，约 50.5 MB）](https://github.com/DeagifXD/IceDefenderIII/releases/download/v1.0.1/IceDefenderIII-Windows.zip)** · [版本说明与校验值](https://github.com/DeagifXD/IceDefenderIII/releases/tag/v1.0.1)
+
+完整解压后双击 `IceDefenderIII.exe` 即可离线游玩，无需安装 Godot 或 Python。第一次玩可以从[开始守城](#开始守城)看起。
+
 在雪原上建造防空塔，派出无人机和冰龙拦截敌机，守住冰城。战役共五章 50 关，地图从 12×8 逐步扩大到 20×12。无尽模式中，铺设浮台跨过裂谷，还要提防从侧翼掠过的轰炸机。
 
 ![无尽模式中，雷达正在扫描裂谷上空，横掠轰炸机从左侧接近防线](docs/screens/endless_raid.png)
@@ -14,7 +18,7 @@ Windows x64 正式版 1.0.1 · Godot 4.8 · 中文单机 3D 塔防
 2. 在 Godot 项目管理器中导入 [game/project.godot](game/project.godot)，等待资源导入完成。
 3. 按 **F5** 运行。仓库已包含贴图、配乐和音效，运行游戏无需安装 Python 或下载音色库。
 
-如果已有 Windows 发行包，解压后双击 `IceDefenderIII.exe` 即可离线游玩。自行生成发行包请看[测试与打包](#测试与打包)。
+自行生成发行包请看[测试与打包](#测试与打包)。
 
 ## 开始守城
 
