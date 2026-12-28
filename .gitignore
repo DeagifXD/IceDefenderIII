@@ -18,11 +18,14 @@ export_credentials.cfg
 # The original Ice Defender II source assets live at the root of docs/.
 /docs/*
 !/docs/GAME_DESIGN.md
+!/docs/PLAY.md
+!/docs/BUILD.md
 !/docs/adr/
 !/docs/screens/
 
 # Keep only the screenshots linked from the source documentation.
 /docs/screens/*
+!/docs/screens/hero.jpg
 !/docs/screens/ui_home.png
 !/docs/screens/ui_battle.png
 !/docs/screens/ui_forest.png
